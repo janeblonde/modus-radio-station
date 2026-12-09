@@ -36,7 +36,6 @@ function radioStationAdminEnqueueScripts($hook) {
     wp_enqueue_script("jquery");
 
     if (('post.php' == $hook || 'post-new.php' == $hook || 'edit-tags.php' == $hook || 'term.php' == $hook) && ('radio-schedule' == $post_type)) {
-        wp_enqueue_style('radio-station-style-forms', RADIO_STATION_CSS_WWW . 'style-forms.css');
         wp_enqueue_script('radio-station-jquery-function', RADIO_STATION_JS_WWW . 'admin.js');
     }
     wp_enqueue_style('radio-station-style-admin', RADIO_STATION_CSS_WWW . 'admin.css');
@@ -64,12 +63,6 @@ function radioStationAdminHeadHook($hook) {
     //wp_enqueue_script('radio-station-jquery-admin', RADIO_STATION_JS_WWW . 'admin.js');
 }
 
-add_action('admin_foot', 'radioStationAdminFooterHook');
-
-function radioStationAdminFooterHook() {
-    
-}
-
 add_action('init', 'radioStationInitMethods');
 
 function radioStationInitMethods() {
@@ -78,7 +71,6 @@ function radioStationInitMethods() {
     wp_enqueue_style('jquery-style', 'https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css');
     wp_enqueue_style('thickbox'); //include thickbox .css
     wp_enqueue_script('thickbox'); //include Thickbox jQuery plugin
-    wp_enqueue_style('jquery-ui-datepicker');
     wp_enqueue_script('jquery-ui-datepicker');
 }
 
@@ -99,16 +91,9 @@ function radioStationAdminInitMethods() {
     //wp_enqueue_style('sticky_post-admin-ui-css','http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css',false,"1.9.0",false);
 
     wp_enqueue_script('editor');
-    wp_enqueue_script('editor-functions');
-    wp_enqueue_script('tiny_mce');
-    if (function_exists('wp_tiny_mce'))
-        wp_tiny_mce();
     wp_enqueue_script('quicktags');
 
     //add_action('admin_print_footer_scripts', 'wp_tiny_mce', 25);
 
-    // Enqueueing Scripts to the head section
-    wp_enqueue_script('google-hosted-jquery');
-    wp_enqueue_script('jquery-validation-plugin');
 }
 ?>
