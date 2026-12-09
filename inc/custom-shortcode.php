@@ -640,7 +640,7 @@ function radioStationSingleRadioScheduleShortcode($atts)
     global $wpdb;
 
     if (isset($atts['class'])) {
-        $class_name = @$atts['class'];
+        $class_name = isset($atts['class']) ? $atts['class'] : null;
     } else {
         $class_name = '';
     }

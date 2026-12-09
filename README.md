@@ -57,6 +57,10 @@ loaded. They are kept for now and scheduled for removal in 2.3.0.
 
 ## Changelog
 
+### 2.2.1
+- Fixed a fatal error on PHP 8 when uploading a sponsor image to a show.
+- Fixed "Undefined array key" warnings when a show or song is created or saved.
+
 ### 2.2.0
 - Added automatic updates from this repository.
 - Fixed the admin menu using a numeric user level instead of a capability.

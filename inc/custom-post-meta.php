@@ -320,15 +320,15 @@ function radioStationSaveCustomPostMeta($post_id, $post) {
     // OK, we're authenticated: we need to find and save the data
     // We'll put it into an array to make it easier to loop though.   
     if ($currentScreen->id === "radio-schedule") {
-        $store_array['sponsor_title'] = @$_POST['sponsor_title'];
-        $store_array['sponsor_colour'] = @$_POST['sponsor_colour'];
-        $store_array['sponsor_bg'] = @$_POST['sponsor_bg'];
+        $store_array['sponsor_title'] = isset($_POST['sponsor_title']) ? $_POST['sponsor_title'] : null;
+        $store_array['sponsor_colour'] = isset($_POST['sponsor_colour']) ? $_POST['sponsor_colour'] : null;
+        $store_array['sponsor_bg'] = isset($_POST['sponsor_bg']) ? $_POST['sponsor_bg'] : null;
         //$store_array['sponsor_image'] = @$_POST['sponsor_image'];
-        $store_array['listen_back'] = serialize(@$_POST['listen_back']);
-        $store_array['schedule'] = serialize(@$_POST['schedule']);
-        $store_array['schedule_time'] = @$_POST['schedule_time'];
+        $store_array['listen_back'] = serialize(isset($_POST['listen_back']) ? $_POST['listen_back'] : null);
+        $store_array['schedule'] = serialize(isset($_POST['schedule']) ? $_POST['schedule'] : null);
+        $store_array['schedule_time'] = isset($_POST['schedule_time']) ? $_POST['schedule_time'] : null;
     } else if ($currentScreen->id === "radio-schedule-song") {
-        $store_array['song_time'] = @$_POST['song_time'];
+        $store_array['song_time'] = isset($_POST['song_time']) ? $_POST['song_time'] : null;
     }
 
 

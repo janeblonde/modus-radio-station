@@ -12,7 +12,7 @@ if (!function_exists('radioStationUploadMetaImage')) {
             $arr_file_type = wp_check_filetype(basename($_FILES[$image_name]['name']));
             $uploaded_type = $arr_file_type['type'];
             // Check if the type is supported. If not, throw an error.
-            if (@in_array($uploaded_type, $supported_types) || $supported_types == "all") {
+            if ($supported_types == "all" || (is_array($supported_types) && in_array($uploaded_type, $supported_types))) {
                 // Use the WordPress API to upload the file
                 $upload = wp_upload_bits($_FILES[$image_name]['name'], null, file_get_contents($_FILES[$image_name]['tmp_name']));
                 if (isset($upload['error']) && $upload['error'] != 0) {
