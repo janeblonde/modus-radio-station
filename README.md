@@ -54,6 +54,9 @@ number is offered to every site.
 
 ## Changelog
 
+### 2.3.1
+- No functional change. First version delivered through automatic updates, to confirm the update path works end to end.
+
 ### 2.3.0
 - Updates no longer need a token in `wp-config.php` (public repository).
 - Stopped rebuilding the site's rewrite rules on every page load. They are now

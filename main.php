@@ -5,7 +5,7 @@
   Plugin Name: Modus Radio Station
   Plugin URI: https://www.modus.ie/
   Description: Radio Station, it's a simple custom post type plugin to manage a Radio Stations schedule.
-  Version: 2.3.0
+  Version: 2.3.1
   Author: Modus
   Author URI: https://www.modus.ie/
   License: This plugin is licensed under the GNU General Public License.
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
 
 // DEFINE VARIABLES
 define('RADIO_STATION_PLUGIN_FILE', __FILE__);
-define('RADIO_STATION_VERSION', '2.3.0');
+define('RADIO_STATION_VERSION', '2.3.1');
 define('RADIO_STATION_PLUGIN_NAME', 'modus-radio-station');
 define('RADIO_STATION_MAIN_TITLE_PLUGIN', 'Radio Station');
 define('RADIO_STATION_MAIN_DESCRIPTION_PLUGIN', 'Radio Station Description');
