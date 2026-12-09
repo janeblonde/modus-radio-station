@@ -1,0 +1,747 @@
+img{
+    border:none;
+}
+
+a:link,a:visited{	
+    outline:none;
+}
+a:hover{
+    outline:none;
+}
+
+.leftAlign{
+    text-align:left;
+}
+.centerAlign{
+    text-align:center;
+}
+.rightAlign{
+    text-align:right;
+}
+/*---------------------------Other Link CSS ----------------------------------*/
+a.site_text:link,a.site_text:visited{
+    color:#FFFFFF;	
+}
+a.site_text:hover{
+    color:#FFFFFF;	
+}
+
+a.main_menu_text:link,a.main_menu_text:visited{
+    color:#E05F1D;	
+}
+a.main_menu_text:hover{
+    color:#78920B;	
+}
+
+/*---------------------------------------------------------------------------------*/
+
+
+/*--------------------------- For All Input Field ----------------------------------*/
+select{
+    font-size:12px;
+}
+.idleTextField{
+    font-size:12px;
+    border:1px solid #CCCCCC;
+    background-color:#FFF;
+    color:#000;	
+    line-height:15px;
+}
+.focusTextField{
+    font-size:12px;
+    border:1px solid #CCCCCC;
+    background-color:#ebebeb;
+    color:#000;	
+    line-height:15px;
+}
+.idleTextAreaField{
+    font-size:12px;
+    border:1px solid #CCCCCC;
+    background-color:#FFF;
+    color:#000;	
+    line-height:15px;
+    min-width:315px;
+}
+.focusTextAreaField{
+    font-size:12px;
+    border:1px solid #CCCCCC;
+    background-color:#ebebeb;
+    color:#000;	
+    line-height:15px;
+    min-width:315px;
+}
+.idleSelectField{
+    font-size:12px;
+    border:1px solid #CCCCCC;
+    background-color:#FFF;
+    color:#000;	
+    line-height:15px;
+}
+.focusSelectField{
+    font-size:12px;
+    border:1px solid #CCCCCC;
+    background-color:#ebebeb;
+    color:#000;	
+    line-height:15px;
+}
+/*-----------------------------------------------------------------------------------*/
+
+
+/*---------------------- For Submit,Button and Reset --------------------------------*/
+.idleSubmitField{
+    font-size:12px;
+    font-weight:800;
+    color:#FFFFFF;	
+    border:none;
+    background:url(../images/btn_bg.gif); 
+    background-repeat:repeat-x;
+    width:70px;
+    height:25px;
+    padding-bottom:3px;
+    padding-top:3px;
+    padding-right:8px;
+    padding-left:8px;	
+}
+.focusSubmitField{
+    font-size:12px;
+    font-weight:800;
+    border:none;
+    color:#FFF;
+    background:url(../images/btn_bg_hover.gif); 
+    background-repeat:repeat-x;
+    width:70px;
+    height:25px;		
+    cursor: pointer;
+    padding-bottom:3px;
+    padding-top:3px;
+    padding-right:8px;
+    padding-left:8px;	
+}
+
+.radioContent { width:100%!important; float:left; padding-top:0!important; margin-top:0!important;}
+.radioContent li.radioInput {float: left; width: 3% !important; }
+.radioContent li.radioLabel {float: left; width: auto; padding-right: 70px; }
+
+.checkBoxContent { width:100%!important; float:left; padding-top:0!important; margin-top:0!important;}
+.checkBoxContent li.checkBoxInput {float: left; width: 3% !important; }
+.checkBoxContent li.checkBoxLabel {float: left; width: auto; padding-right: 70px; }
+/*-----------------------------------------------------------------------------------*/
+
+
+/*-------------------------- For Griding Table CSS ----------------------------------*/
+/*table.gridtable{
+        font-size:12px;
+        color:#0B0B0B;	
+}
+table.gridtable tr td{
+        font-size:12px;
+}
+.tag_grid_row{
+        text-align:left;
+}
+.tag_grid_row:hover{
+        background: #F1F1F1;
+        text-align:left;
+}
+
+table.tablesorter{
+        font-size:11px;
+        color:#0160b1;	
+        width:100%;
+        height:33px;	
+}
+table.tablesorter thead tr{
+        height:33px;
+        #height:22px;
+}
+
+.odd_sorter_row{	
+        text-align:left;
+}
+.even_sorter_row{	
+        text-align:left;
+}
+.odd_sub_sorter_row{
+        text-align:right;
+}
+.even_sub_sorter_row{
+        text-align:right;
+}
+tr.odd_sorter_row:hover,tr.even_sorter_row:hover,
+tr.odd_sub_sorter_row:hover,tr.even_sub_sorter_row:hover{
+        color:#0160b1;	
+}
+table.tablesorter thead tr th, table.tablesorter tfoot tr th {
+        font-size: 11px; 
+        font-weight: bold; 	
+        white-space:nowrap;
+        text-align:left;
+}
+table.tablesorter tfoot tr th:hover{
+}
+table.tablesorter thead tr .header {
+        background-image:  url(../images/sort_arrow.png);
+        background-repeat: no-repeat;
+        background-position: center right;
+        vertical-align:middle;
+        text-align:left;
+        cursor: pointer;
+        padding-left:5px;
+        _height:20px !important;
+}
+table.tablesorter tbody tr.even td {
+        
+}
+table.tablesorter tbody tr.odd td {
+        
+}
+table.tablesorter tbody tr td:hover{
+        
+}
+table.tablesorter thead tr .headerSortUp {
+        background-image: url(../images/sort_asc.gif);
+        background-repeat: no-repeat;
+        background-position: center right;
+        vertical-align:middle;
+}
+table.tablesorter thead tr .headerSortDown {
+        background-image: url(../images/sort_desc.gif);
+        background-repeat: no-repeat;
+        background-position: center right;
+        vertical-align:middle;
+}
+table.tablesorter thead tr .headerSortUp {
+        color:#c0fd0b;
+        background-image: url(../images/sort_asc_select.png);
+        background-repeat: no-repeat;
+        background-position: center right;
+        vertical-align:middle;	
+}
+table.tablesorter thead tr .headerSortDown{
+        color:#c0fd0b;
+        background-image: url(../images/sort_desc_select.png);
+        background-repeat: no-repeat;
+        background-position: center right;
+        vertical-align:middle;		
+}
+
+table.tablesorter tfoot tr td {
+        background-color:#D8D8D8;
+        color:#000000;
+        vertical-align:middle;
+        font-size:11px;
+        height:33px;
+        text-align:right;
+        width:100%;
+}*/
+/*-----------------------------------------------------------------------------------*/
+
+
+/*-------------------------- For Background CSS -------------------------------------*/
+.whitebg{
+    background-color:#FFFFFF;
+}
+.blackbg{
+    background-color:#313131;
+}
+.bluebg{
+    background-color:#2b9ddb;
+    height:7px;
+}
+
+.top_left_bg{
+    background-image:url(../images/box_top_left.png);
+    background-repeat:no-repeat;
+    height:6px;
+}
+.top_middle_bg{
+    background-image:url(../images/box_top_middle.png);
+    background-repeat:repeat-x;
+    height:6px;
+}
+.top_right_bg{
+    background-image:url(../images/box_top_right.png);
+    background-repeat:no-repeat;
+    background-position: bottom left;
+    height:6px;
+}
+
+.btm_left_bg{
+    background-image:url(../images/box_btm_left.png);
+    background-repeat:no-repeat;
+    height:6px;
+}
+.btm_middle_bg{
+    background-image:url(../images/box_btm_middle.png);
+    background-repeat:repeat-x;
+    height:8px;
+}
+.btm_right_bg{
+    background-image:url(../images/box_btm_right.png);
+    background-repeat:no-repeat;
+    height:6px;
+}
+
+.sidebar_left_bg{
+    background:url(../images/box_sidebar_left.png);
+    background-repeat:repeat-y;
+    width:8px;
+}
+.sidebar_right_bg{
+    background:url(../images/box_sidebar_right.png);
+    background-repeat:repeat-y;
+    width:8px;
+}
+
+
+.title_left_bg{
+    background-image:url(../images/box_title_left.png);
+    background-repeat:no-repeat;
+    height:49px;
+    width:8px;
+}
+.title_middle_bg{
+    background-image:url(../images/box_title_middle.png);
+    background-repeat:repeat-x;
+    height:49px;
+    _height:36px !important;
+}
+.title_right_bg{
+    background-image:url(../images/box_title_right.png);
+    background-repeat:no-repeat;
+    height:49px;
+    width:8px;
+}
+/*-----------------------------------------------------------------------------------*/
+.panel_top{
+    height:350px;
+    vertical-align:middle;
+}
+
+.panel_middle_bg{
+    background-image: url(../images/bg.png);
+    background-repeat:no-repeat;
+    background-position:right;
+    background-color:#FFFFFF;
+    width:470px;
+    height:216px;	
+}
+
+.panel_top_bottom{
+    font-size:12px;
+    font-weight:bold;
+    color:#6f767a;
+    background-color:#313131;
+    width:100%;
+    height:7px;	
+}
+.panel_left_right{
+    font-size:12px;
+    font-weight:bold;
+    color:#6f767a;
+    background-color:#313131;
+    width:7px;
+    height:100%;	
+}
+
+.panel_head{
+    font-family:Tahoma;
+    font-size:18px;
+    color:#116097;
+    font-weight:bold;
+    margin-top:15px;
+    margin-left:60px;
+}
+.panel_title_head{
+    font-size:12px;
+    color:#FFFFFF;
+    font-weight:bold;
+    padding-top:25px;
+    margin-left:15px;
+}
+/*-----------------------------------------------------------------------------------*/
+
+
+
+/*------------------------------- For Page icon -------------------------------------*/
+.adminmenu_bg {
+    background-color:#519bda;
+    background-image:url(../images/icon_admin.gif);
+    background-repeat:no-repeat;
+    color:#FFFFFF;
+    font-size:17px;
+    font-weight:bold;
+    width:100%;
+    padding-left:50px;
+    padding-top:15px;
+    padding-bottom:14px;
+}
+
+.adminmenu_content{
+
+}
+.adminmenu_content ul{
+    /*height:60px;*/
+}
+.adminmenu_content li{
+    list-style-image:url(../images/icon_menu.gif);
+
+    color:#1D77C1;
+    font-size:11px;
+    font-weight:bold;
+    line-height:17px;
+    outline:medium none;
+    padding:0 0 1px;
+    text-decoration:none;
+}
+.adminmenu_content li li{
+    list-style:url(../images/icon_sub_menu.gif);
+    margin-left:-25px;
+    #margin-left:0px;
+}
+/*-----------------------------------------------------------------------------------*/
+
+
+/*------------------------------- For Page icon -------------------------------------*/
+.icon_image{
+    float:right;
+    text-align:center;
+    padding-left:10px;
+    padding-top:5px;
+}
+.icon_image a:link,.icon_image a:visited{
+    color:#000000;
+    font-size:11px;
+    font-weight:lighter;
+    text-decoration:none;
+}
+.icon_image a:hover{
+    color: #000000;
+    font-size:11px;
+    font-weight:lighter;	
+    text-decoration:none;
+}
+/*-----------------------------------------------------------------------------------*/
+
+
+
+/*------------------------------- For Paging CSS -------------------------------------*/
+.paging_content{
+    float:right;
+}
+.paging_left,.paging_right{
+    float:left;
+}
+.paging_select{
+    float:left;
+    padding-left:5px;
+    padding-right:5px;
+}
+
+.paging_select select{ 
+    height:19px !important;
+    padding:0px !important;
+}
+/*-----------------------------------------------------------------------------------*/
+
+
+/*-------------------------- For Other CSS -------------------------------------*/
+.action_span{
+    color:#B2B2B2;
+    padding-left:5px;
+    padding-right:5px;
+}
+
+.site_title_text{
+    font-size:18px;
+    color:#FFFFFF;
+    line-height:21px;
+    text-decoration:none;
+    vertical-align:middle;
+    font-weight:bold;
+}
+
+.welcome_text{
+    font-size:12px;
+    color:#b7b7b7;
+    padding-right:7px;
+    padding-bottom:10px;
+}
+
+.userinfo_text{
+    font-size:12px;
+    color:#E0611E;
+    font-weight:bold;
+    padding-left:7px;
+}
+
+.userinfo_spacing{
+    line-height:5px;
+    padding-left:7px;
+    /*padding-right:21px;*/
+}
+
+.home_title_text{
+    font-size:19px;
+    font-weight:bold;
+    color:#1D77C1;
+    text-decoration:none;	
+}
+.page_title_text{
+    font-size:18px;
+    font-weight:bold;
+    color:#FFFFFF;
+    line-height:21px;
+    text-decoration:none;
+    padding-top:13px;
+}
+
+.login_text{
+    font-size:12px;
+    color:#6f767a;	
+    line-height:18px;
+    text-align:right;
+    text-decoration:none;
+    padding:0px 5px 0px 10px;
+    outline:none;
+}
+
+.left_menu_text{
+    font-size:11px;
+    font-weight:bold;
+    color:#1d77c1;
+    text-decoration:none;	
+    line-height:17px;
+    padding:0px 0px 1px 0px;
+    outline:none;
+}
+
+.required_icon{
+    font-size:11px;
+    font-weight:bold;
+    color:#FF0000;
+}
+
+.err_text{
+    font-size:12px;
+    font-weight:bold;
+    color:#FF0000;
+    text-decoration:none;	
+    line-height:17px;
+    padding:0px 0px 1px 0px;
+    outline:none;
+}
+
+.errcls{
+    border:1px solid #BFBFBF;
+}
+.errcls td{
+    font-size:12px;
+    background-color:#FDFDB0;
+    color:#C33B3B;	
+    height:20px;
+    padding-left:3px;
+}
+
+.msgcls{
+    font-size:13px;
+
+    height:35px;	
+    padding:0px 0px 0px 10px;
+}
+
+.text_style{
+    font-size:11px;
+    font-weight:bold;
+    color:#6F767A;
+}
+
+.no-record-style{
+    font-size:13px;
+    font-weight:bold;
+    color:#FF0000;
+    vertical-align:middle;
+    padding-top:100px;
+}
+
+.note_style{
+    font-size:13px;
+    color:#FF0000;
+}
+
+.list_sub{
+    margin-left:25px;
+}
+/*-----------------------------------------------------------------------------------*/
+.copyright_text{
+    font-size:12px;
+    color:#FFFFFF;	
+    text-decoration:none;
+}
+.copyright_link a:link,.copyright_link a:visited{
+    font-size:12px;
+    color:#FFFFFF;	
+    text-decoration:none;
+}
+.copyright_link a:hover {
+    font-size:12px;
+    color:#FFFFFF;	
+    text-decoration:underline;
+}
+/*-----------------------------------------------------------------------------------*/
+
+/*.editlink{ color:#FFFFFF !important; background:#006899; height:30px; color:#FFF; padding:3px 5px; border: 1px solid #003249;}
+.editlink:hover{color:#00405e !important; text-decoration:none !important;}
+.deletelink{ color:#FFFFFF !important; background:#006899; height:30px; color:#FFF; padding:3px 5px; border: 1px solid #003249;}
+.deletelink:hover{color:#00405e !important; text-decoration:none !important;}*/
+
+/*-----------------------------------------------------------------------------------*/
+.heading_space{
+    padding-bottom:5px; 
+    padding-top:27px;
+    *padding-top:10px;
+}
+
+.widefat th #mainCheckBox{
+    margin:0px;
+}
+#postbox-container{ float: right; margin-right: -300px; width: 280px !important;}
+
+/*-------------------------- For Form Input box CSS -------------------------------------*/
+.input-xlarge {width: 490px !important;}
+.input-xmedium {width: 391px !important;}
+.input-medium {width: 250px !important;}
+.input-medium-small {width: 150px !important;}
+.input-search {width: 185px !important;}
+.input-xsmall {width: 90px !important;}
+.input-small {width: 50px !important;}
+
+/*dropdown*/
+.dropdown-xlarge {width: 490px !important;}
+.dropdown-xmedium {width: 391px !important;}
+.dropdown-medium {width: 250px !important;}
+.dropdown-medium-small {width: 170px !important;}
+.dropdown-xsmall {width: 127px !important;}
+.dropdown-small {width: 90px !important;}
+
+
+/**/
+.width-xlarge {width: 25% !important;}
+.width-xmedium {width: 18% !important;}
+.width-medium {width: 15% !important;}
+.width-medium-small {width: 13% !important;}
+.width-xsmall {width: 12% !important;}
+.width-small {width: 6% !important;}
+
+.listen-back-item-list .dd-handle input{margin-right:20px;margin-left:10px;}
+
+.btn-info {background-color:#0085ba; color:#fff;}
+.btn {padding:5px 15px; text-align:center; text-decoration:none; border-radius:3px;}
+
+.listen-back .control-group {display: inline-flex;}
+.listen-back .control-group .control-label{margin-right: 30px; min-width:105px; font-weight:bold; font-size:16px; line-height:42px;}
+.listen-back .control-group .controls{}
+.listen-back .dd{border:1px solid #ccc; border-radius:3px; padding:0 10px;}
+ul.listen-back-item-list li{padding:5px 0px; margin-bottom: 10px; border: 1px #eee solid; border-radius: 3px; background-color: #fcfcfc;}
+ul.listen-back-item-list li .remove-btn{background-color:#e36262;}
+ul.listen-back-item-list li .remove-btn:hover{color:#fff;}
+
+.schedule-block .control-group {display: inline;}
+.schedule-block .control-group .control-label{ margin-right: 30px; min-width:90px;}
+.schedule-block .add-new {margin-top: 20px;height: 28px;}
+.schedule-block .add-new a{float:right;}
+.remove-schedule{float: right; line-height:100%;}
+.remove-schedule img{width: 18px;}
+.schedule-list{float: left; width: calc(100% - 10px); margin: 5px 0; border: 1px solid #cbcbcb; padding: 5px;background-color: #fcfcfc;}
+.schedule-list .day-display{font-weight:bold; width:90px; float:left;}
+.empty-error{color:#a00;}
+
+/*Show Timing CSS*/
+.show-content{width:100%; height:138px; background-color:#eee;}
+.post-view-schedule th{text-align:center;}
+.post-view-schedule td{position:relative;}
+.post-view-schedule td.show-list-content{padding:0px;}
+.post-view-schedule .show{position: absolute; height:36px;/*background-color: #f9f9f9;*/line-height:32px; padding: 0 5px; overflow:hidden; box-sizing: border-box;}
+.post-view-schedule .show>a{display:block;}
+
+.post-view-schedule>thead>tr>th.blank-col{width:110px;}
+.parent-show{display: inline-flex; width: 100%; float:left;}
+.hours-title {width:4%; text-align:center; border-left:1px #607D8B solid; box-sizing: border-box; height:25px; margin-top:10px; float:left;}
+.hours-title:before{width:1px; height:270px; background-color:#cccccc; content:" "; float:left; margin-left:-1px;}
+.hours-title>span{height:14px; float: left; line-height:14px; margin-left:-50%; background-color:#fff;}
+
+/*.time-00{left:0%; border:1px solid #e88989;}
+.time-01{left:4%; border:1px solid #e88989;}
+.time-02{left:8%; border:1px solid #e8a889;}
+.time-03{left:12%; border:1px solid #e8dc89;}
+.time-04{left:16%; border:1px solid #e8dc89;}
+.time-05{left:20%; border:1px solid #b6e889;}
+.time-06{left:24%; border:1px solid #b6e889;}
+.time-07{left:28%; border:1px solid #89e8db;}
+.time-08{left:32%; border:1px solid #89e8db;}
+.time-09{left:36%; border:1px solid #89d6e8;}
+.time-10{left:40%; border:1px solid #89d6e8;}
+.time-11{left:44%; border:1px solid #89afe8;}
+.time-12{left:48%; border:1px solid #89afe8;}
+.time-13{left:52%; border:1px solid #89afe8;}
+.time-14{left:56%; border:1px solid #9389e8;}
+.time-15{left:60%; border:1px solid #9389e8;}
+.time-16{left:64%; border:1px solid #de89e8;}
+.time-17{left:68%; border:1px solid #de89e8;}
+.time-18{left:72%; border:1px solid #de89e8;}
+.time-19{left:76%; border:1px solid #e889b9;}
+.time-20{left:80%; border:1px solid #e889b9;}
+.time-21{left:84%; border:1px solid #ce2b60;}
+.time-22{left:88%; border:1px solid #ce2b60;}
+.time-23{left:92%; border:1px solid #ce2b60;}
+
+.hr-1{width:4%;}
+.hr-2{width:8%;}
+.hr-3{width:12%;}
+.hr-4{width:16%;}
+.hr-5{width:20%;}
+.hr-6{width:24%;}
+.hr-7{width:28%;}
+.hr-8{width:32%;}
+.hr-9{width:36%;}
+.hr-10{width:40%;}
+.hr-11{width:44%;}
+.hr-12{width:48%;}
+.hr-13{width:52%;}
+.hr-14{width:56%;}
+.hr-15{width:60%;}
+.hr-16{width:64%;}
+.hr-17{width:68%;}
+.hr-18{width:72%;}
+.hr-19{width:76%;}
+.hr-20{width:80%;}
+.hr-21{width:84%;}
+.hr-22{width:88%;}
+.hr-23{width:92%;}
+.hr-24{width:96%;}*/
+
+/*
+.hr-1{width:-webkit-calc(4.16667% - 2px); width:expression(4.16667% - 2px); width:-moz-calc(4.16667% - 2px); width:calc(4.16667% - 2px); width:-o-calc(4.16667% - 2px);}
+.hr-2{width:-webkit-calc(8.33334% - 2px); width:expression(8.33334% - 2px); width:-moz-calc(8.33334% - 2px); width:calc(8.33334% - 2px); width:-o-calc(8.33334% - 2px);}
+.hr-3{width:-webkit-calc(12.50000% - 2px); width:expression(12.50000% - 2px); width:-moz-calc(12.50000% - 2px); width:calc(12.50000% - 2px); width:-o-calc(12.50000% - 2px);}
+.hr-4{width:-webkit-calc(16.66667% - 2px); width:expression(16.66667% - 2px); width:-moz-calc(16.66667% - 2px); width:calc(16.66667% - 2px); width:-o-calc(16.66667% - 2px);}
+.hr-5{width:-webkit-calc(20.83334% - 2px); width:expression(20.83334% - 2px); width:-moz-calc(20.83334% - 2px); width:calc(20.83334% - 2px); width:-o-calc(20.83334% - 2px);}
+.hr-6{width:-webkit-calc(25.00000% - 2px); width:expression(25.00000% - 2px); width:-moz-calc(25.00000% - 2px); width:calc(25.00000% - 2px); width:-o-calc(25.00000% - 2px);}
+.hr-7{width:-webkit-calc(29.66667% - 2px); width:expression(29.66667% - 2px); width:-moz-calc(29.66667% - 2px); width:calc(29.66667% - 2px); width:-o-calc(29.66667% - 2px);}
+.hr-8{width:-webkit-calc(33.33334% - 2px); width:expression(33.33334% - 2px); width:-moz-calc(33.33334% - 2px); width:calc(33.33334% - 2px); width:-o-calc(33.33334% - 2px);}
+.hr-9{width:-webkit-calc(37.50000% - 2px); width:-moz-calc(37.50000% - 2px); width:calc(37.50000% - 2px); width:-o-calc(37.50000% - 2px);}
+.hr-10{width:-webkit-calc(41.66667% - 2px); width:-moz-calc(41.66667% - 2px); width:calc(41.66667% - 2px); width:-o-calc(41.66667% - 2px);}
+.hr-11{width:-webkit-calc(45.83334% - 2px); width:-moz-calc(45.83334% - 2px); width:calc(45.83334% - 2px); width:-o-calc(45.83334% - 2px);}
+.hr-12{width:-webkit-calc(50.00000% - 2px); width:-moz-calc(50.00000% - 2px); width:calc(50.00000% - 2px); width:-o-calc(50.00000% - 2px);}
+.hr-13{width:-webkit-calc(54.16667% - 2px); width:-moz-calc(54.16667% - 2px); width:calc(54.16667% - 2px); width:-o-calc(54.16667% - 2px);}
+.hr-14{width:-webkit-calc(58.33334% - 2px); width:-moz-calc(58.33334% - 2px); width:calc(58.33334% - 2px); width:-o-calc(58.33334% - 2px);}
+.hr-15{width:-webkit-calc(62.50001% - 2px); width:-moz-calc(62.50001% - 2px); width:calc(62.50001% - 2px); width:-o-calc(62.50001% - 2px);}
+.hr-16{width:-webkit-calc(66.66667% - 2px); width:-moz-calc(66.66667% - 2px); width:calc(66.66667% - 2px); width:-o-calc(66.66667% - 2px);}
+.hr-17{width:-webkit-calc(70.83334% - 2px); width:-moz-calc(70.83334% - 2px); width:calc(70.83334% - 2px); width:-o-calc(70.83334%; - 2px);}
+.hr-18{width:-webkit-calc(75.00001% - 2px); width:-moz-calc(75.00001% - 2px); width:calc(75.00001% - 2px); width:-o-calc(75.00001%; - 2px);}
+.hr-19{width:-webkit-calc(79.16667% - 2px); width:-moz-calc(79.16667% - 2px); width:calc(79.16667% - 2px); width:-o-calc(79.16667% - 2px);}
+.hr-20{width:-webkit-calc(83.33334% - 2px); width:-moz-calc(83.33334% - 2px); width:calc(83.33334% - 2px); width:-o-calc(83.33334% - 2px);}
+.hr-21{width:-webkit-calc(87.50001% - 2px); width:-moz-calc(87.50001% - 2px); width:calc(87.50001% - 2px); width:-o-calc(87.50001% - 2px);}
+.hr-22{width:-webkit-calc(91.66667% - 2px); width:-moz-calc(91.66667% - 2px); width:calc(91.66667% - 2px); width:-o-calc(91.66667% - 2px);}
+.hr-23{width:-webkit-calc(95.83334% - 2px); width:-moz-calc(95.83334% - 2px); width:calc(95.83334% - 2px); width:-o-calc(95.83334% - 2px);}
+.hr-24{width:-webkit-calc(100% - 2px); width:-moz-calc(100% - 2px); width:calc(100% - 2px); width:-o-calc(100% - 2px);}*/
