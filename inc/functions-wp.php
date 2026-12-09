@@ -3,28 +3,33 @@
 if (!function_exists('radioStationUploadMetaImage')) {
 
     function radioStationUploadMetaImage($image_name, $post_id) {
-        if (!empty($_FILES[$image_name]['name'])) {
-            // Setup the array of supported file types. In this case, it's just PDF.
-            //$supported_types = array('application/pdf');
-            $supported_types = "all";
+        if (empty($_FILES[$image_name]['name'])) {
+            return;
+        }
 
-            // Get the file type of the upload
-            $arr_file_type = wp_check_filetype(basename($_FILES[$image_name]['name']));
-            $uploaded_type = $arr_file_type['type'];
-            // Check if the type is supported. If not, throw an error.
-            if ($supported_types == "all" || (is_array($supported_types) && in_array($uploaded_type, $supported_types))) {
-                // Use the WordPress API to upload the file
-                $upload = wp_upload_bits($_FILES[$image_name]['name'], null, file_get_contents($_FILES[$image_name]['tmp_name']));
-                if (isset($upload['error']) && $upload['error'] != 0) {
-                    wp_die('There was an error uploading your file. The error is: ' . $upload['error']);
-                } else {
-                    add_post_meta($post_id, $image_name, $upload);
-                    update_post_meta($post_id, $image_name, $upload);
-                } // end if/else
-            } else {
-                wp_die("The file type that you've uploaded is not a PDF.");
-            } // end if/else
-        } // end if
+        // Images only, matching the check the edit screen already does in the browser.
+        $allowed_types = array(
+            'jpg|jpeg|jpe' => 'image/jpeg',
+            'gif' => 'image/gif',
+            'png' => 'image/png',
+            'bmp' => 'image/bmp',
+            'tif|tiff' => 'image/tiff',
+            'webp' => 'image/webp',
+        );
+        $file_name = sanitize_file_name(basename($_FILES[$image_name]['name']));
+        $file_type = wp_check_filetype($file_name, $allowed_types);
+
+        if (empty($file_type['type']) || empty($_FILES[$image_name]['tmp_name']) || !is_uploaded_file($_FILES[$image_name]['tmp_name'])) {
+            wp_die(__('Please upload an image file (JPG, PNG, GIF, BMP, TIFF or WebP).', 'modus-radio-station'));
+        }
+
+        // Use the WordPress API to upload the file
+        $upload = wp_upload_bits($file_name, null, file_get_contents($_FILES[$image_name]['tmp_name']));
+        if (!empty($upload['error'])) {
+            wp_die(__('There was an error uploading your file. The error is: ', 'modus-radio-station') . esc_html($upload['error']));
+        }
+
+        update_post_meta($post_id, $image_name, $upload);
     }
 
 }

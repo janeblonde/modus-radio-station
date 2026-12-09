@@ -107,7 +107,12 @@ function radioStationCustomPostType() {
     register_post_type($custom_type_name, $args);
     
     ############################################################################################################
-    flush_rewrite_rules();
+    // Rewrite rules only need rebuilding when the plugin is installed or updated.
+    // This used to run on every page load, which rewrote a database option each time.
+    if (get_option('radio_station_rewrite_version') !== RADIO_STATION_VERSION) {
+        flush_rewrite_rules();
+        update_option('radio_station_rewrite_version', RADIO_STATION_VERSION);
+    }
 }
 
 add_filter('post_row_actions', 'radioStationRemovePostTypeAction', 10, 1);

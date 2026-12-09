@@ -21,6 +21,15 @@ function radioStationThisScreen() {
     add_action('save_post', 'radioStationSaveCustomPostMeta', 100, 2); // save the custom fields
 }
 
+// The sponsor image is a file upload, so the edit form has to be multipart.
+add_action('post_edit_form_tag', 'radioStationEditFormTag');
+
+function radioStationEditFormTag($post = null) {
+    if ($post && isset($post->post_type) && $post->post_type === 'radio-schedule') {
+        echo ' enctype="multipart/form-data"';
+    }
+}
+
 function radioStationListenBackBox($post) {
     $post_id = $post->ID;
 
@@ -233,11 +242,12 @@ function radioStationScheduleTimeBox($post) {
     $post_id = $post->ID;
 
     $schedule_time = get_post_meta($post_id, 'schedule_time', TRUE);
+    wp_nonce_field('radio_station_save_meta', 'radio_station_meta_nonce');
     ?>   
     <div class="control-group">
         <label class="control-label"></label>
         <div class="controls">
-            <input type="text" name="schedule_time" id="schedule_time" value="<?php echo $schedule_time; ?>" class="input-medium focused" required/>
+            <input type="text" name="schedule_time" id="schedule_time" value="<?php echo esc_attr($schedule_time); ?>" class="input-medium focused" required/>
         </div>
     </div>
     <?php
@@ -254,19 +264,19 @@ function radioStationSponsorBox($post) {
     <div class="control-group">
         <label class="control-label"><?php echo __('Title', 'modus-radio-station'); ?></label>
         <div class="controls">
-            <input type="text" name="sponsor_title" id="sponsor_title" value="<?php echo $sponsor_title; ?>" class="input-medium focused"/>
+            <input type="text" name="sponsor_title" id="sponsor_title" value="<?php echo esc_attr($sponsor_title); ?>" class="input-medium focused"/>
         </div>
     </div>
     <div class="control-group">
         <label class="control-label"><?php echo __('Colour', 'modus-radio-station'); ?></label>
         <div class="controls">
-            <input type="text" name="sponsor_colour" id="sponsor_colour" value="<?php echo $sponsor_colour; ?>" class="input-medium focused color_field"/>
+            <input type="text" name="sponsor_colour" id="sponsor_colour" value="<?php echo esc_attr($sponsor_colour); ?>" class="input-medium focused color_field"/>
         </div>
     </div>
     <div class="control-group">
         <label class="control-label"><?php echo __('B/G', 'modus-radio-station'); ?></label>
         <div class="controls">
-            <input type="text" name="sponsor_bg" id="sponsor_bg" value="<?php echo $sponsor_bg; ?>" class="input-medium focused color_field"/>
+            <input type="text" name="sponsor_bg" id="sponsor_bg" value="<?php echo esc_attr($sponsor_bg); ?>" class="input-medium focused color_field"/>
         </div>
     </div>
     <div class="control-group">
@@ -274,9 +284,9 @@ function radioStationSponsorBox($post) {
         <div class="controls">
             <input type="file" name="sponsor_image" id="sponsor_image" value="" class="upload left" onchange="return radioStationIsValidScheduleImage(this.id);">            
             <?php
-            if (!empty($sponsor_image)) {
+            if (!empty($sponsor_image) && is_array($sponsor_image) && !empty($sponsor_image['url'])) {
                 ?>
-                &nbsp;<img src="<?php echo $sponsor_image['url']; ?>" style='max-width: 100%'/>
+                &nbsp;<img src="<?php echo esc_url($sponsor_image['url']); ?>" style='max-width: 100%'/>
                 <?php
             }
             ?>
@@ -289,11 +299,12 @@ function radioStationSongInfoBox($post) {
     $post_id = $post->ID;
 
     $song_time = get_post_meta($post_id, 'song_time', TRUE);
+    wp_nonce_field('radio_station_save_meta', 'radio_station_meta_nonce');
     ?>   
     <div class="control-group">
         <label class="control-label"><?php echo __('Time', 'modus-radio-station'); ?><span class="required">*</span></label>
         <div class="controls">
-            <input type="text" name="song_time" id="song_time" value="<?php echo $song_time; ?>" class="input-medium focused" required/>
+            <input type="text" name="song_time" id="song_time" value="<?php echo esc_attr($song_time); ?>" class="input-medium focused" required/>
         </div>
     </div>
     <?php
@@ -304,11 +315,18 @@ function radioStationSaveCustomPostMeta($post_id, $post) {
     global $wp_query;
     $currentScreen = get_current_screen();
 
-    // verify this came from the our screen and with proper authorization,
-    // because save_post can be triggered at other times
-    /* if (!wp_verify_nonce($_POST['custommeta_noncename'], plugin_basename(__FILE__))) {
-      return $post_id;
-      } */
+    // Only act on a real submission of our edit form. save_post also fires for
+    // autosaves, new auto-drafts, quick edit and bin/restore, none of which carry
+    // the meta box fields.
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+        return $post_id;
+    }
+    if (!isset($_POST['radio_station_meta_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['radio_station_meta_nonce'])), 'radio_station_save_meta')) {
+        return $post_id;
+    }
+    if (!$currentScreen) {
+        return $post_id;
+    }
 
     // Is the user allowed to edit the post or page?
     if (!current_user_can('edit_post', $post_id))

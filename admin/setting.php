@@ -8,12 +8,18 @@ function radioStationSettingAdminInit()
     register_setting('radio_station_setting', 'radio_station_next_txt_link');
 }
 
-if ($_POST) {
+if (!current_user_can('manage_options')) {
+    wp_die(__('You do not have permission to change these settings.', 'modus-radio-station'));
+}
+
+if (!empty($_POST)) {
     ######################################################################################################
-    $radio_station_now_txt_link = $_POST['radio_station_now_txt_link'];
-    $radio_station_next_txt_link = $_POST['radio_station_next_txt_link'];
+    check_admin_referer('radio_station_settings', 'radio_station_settings_nonce');
+
+    $radio_station_now_txt_link = isset($_POST['radio_station_now_txt_link']) ? esc_url_raw(wp_unslash($_POST['radio_station_now_txt_link'])) : '';
+    $radio_station_next_txt_link = isset($_POST['radio_station_next_txt_link']) ? esc_url_raw(wp_unslash($_POST['radio_station_next_txt_link'])) : '';
     if (isset($_POST['radio_station_next_show_flag'])) {
-        $radio_station_next_show_flag = $_POST['radio_station_next_show_flag'];
+        $radio_station_next_show_flag = '1';
     } else {
         $radio_station_next_show_flag = "";
     }
@@ -35,19 +41,20 @@ $radio_station_next_show_flag = get_option('radio_station_next_show_flag');
         </div>
     <?php endif; ?>
     <form action="admin.php?page=setting-radio-station&settings-updated=true" method="post">
+        <?php wp_nonce_field('radio_station_settings', 'radio_station_settings_nonce'); ?>
         <table class="form-table">
             <tr>
                 <th scope="row"><label><?php echo __('Now Text Link', 'modus-radio-station'); ?></label></th>
                 <td>
                     <input type="url" name="radio_station_now_txt_link" id="radio_station_now_txt_link"
-                        value="<?php echo $radio_station_now_txt_link; ?>" class="regular-text" />
+                        value="<?php echo esc_attr($radio_station_now_txt_link); ?>" class="regular-text" />
                 </td>
             </tr>
             <tr>
                 <th scope="row"><label><?php echo __('Next Text Link', 'modus-radio-station'); ?></label></th>
                 <td>
                     <input type="url" name="radio_station_next_txt_link" id="radio_station_next_txt_link"
-                        value="<?php echo $radio_station_next_txt_link; ?>" class="regular-text" />
+                        value="<?php echo esc_attr($radio_station_next_txt_link); ?>" class="regular-text" />
                 </td>
             </tr>
             <tr>

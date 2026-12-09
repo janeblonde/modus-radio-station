@@ -24,19 +24,21 @@ ready; a release should always be cut from `main`.
 
 ## Setting up a site (once per site)
 
-1. Create a GitHub fine-grained personal access token limited to this
-   repository, with **Contents: Read-only** permission.
-2. Add it to the site's `wp-config.php`, above the "stop editing" line:
+Install version 2.3.0 or later by hand once (Plugins → Add New → Upload, and
+choose "Replace current with uploaded", or copy the folder over SFTP). Earlier
+versions cannot update themselves. After that there is nothing to configure:
+the repository is public, so sites check it without any token.
 
-   ```php
-   define('MODUS_RADIO_STATION_GITHUB_TOKEN', 'github_pat_...');
-   ```
+If the repository is ever made private again, sites stop seeing updates until
+each one has a read-only GitHub token in `wp-config.php`:
 
-3. Install version 2.2.0 or later by hand once (Plugins → Add New → Upload,
-   and choose "Replace current with uploaded"). Earlier versions do not know
-   how to check for updates.
+```php
+define('MODUS_RADIO_STATION_GITHUB_TOKEN', 'github_pat_...');
+```
 
-Without the token the plugin works normally but never looks for updates.
+Until the first GitHub release is published, sites take their version from the
+`main` branch directly, so anything pushed to `main` with a higher version
+number is offered to every site.
 
 ## Layout
 
@@ -45,17 +47,25 @@ Without the token the plugin works normally but never looks for updates.
 | `main.php` | Plugin header, constants, loads everything else |
 | `install-class.php` | Loads scripts and styles |
 | `inc/` | Post types, meta boxes, shortcodes, update checker |
+| `css/`, `js/`, `images/` | Front-end and admin assets |
 | `admin/` | Admin menu, schedule view, settings page |
 | `shortcode/` | Editor toolbar buttons |
 | `plugin-update-checker/` | Third-party update library (v5.7), do not edit |
 
-The folders `custom_post/`, `pages/`, `widget/` and the files
-`installclass.php`, `functions.php`, `install_sql.php`,
-`admin/adminclass.php`, `admin/home.php`, `admin/header.php`,
-`admin/footer.php` are an older generation of the plugin that is no longer
-loaded. They are kept for now and scheduled for removal in 2.3.0.
-
 ## Changelog
+
+### 2.3.0
+- Updates no longer need a token in `wp-config.php` (public repository).
+- Stopped rebuilding the site's rewrite rules on every page load. They are now
+  rebuilt once when the plugin is installed, updated or re-activated.
+- Saving a show or song now requires the edit form's security token, and is
+  skipped for autosaves and new drafts.
+- The sponsor image upload works again (the edit form was not sending files)
+  and accepts image files only.
+- The settings page checks permission and a security token before saving.
+- Escaped values printed in the admin meta boxes and settings page.
+- Removed the unused older generation of the plugin, including
+  `pages/ajax_radio_player.php`, which ran shortcodes for anyone who requested it.
 
 ### 2.2.1
 - Fixed a fatal error on PHP 8 when uploading a sponsor image to a show.

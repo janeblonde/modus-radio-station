@@ -16,9 +16,9 @@ add_filter('parse_query', 'setRadioStationPostFilter');
 function setRadioStationPostFilter($query) {
     global $pagenow;
     if (is_admin() && $pagenow == 'edit.php' && isset($_GET['filter_name']) && $_GET['filter_name'] != '') {
-        $query->query_vars['meta_key'] = $_GET['filter_name'];
+        $query->query_vars['meta_key'] = sanitize_text_field(wp_unslash($_GET['filter_name']));
         if (isset($_GET['filter_value']) && $_GET['filter_value'] != '')
-            $query->query_vars['meta_value'] = $_GET['filter_value'];
+            $query->query_vars['meta_value'] = sanitize_text_field(wp_unslash($_GET['filter_value']));
     }
 }
 
